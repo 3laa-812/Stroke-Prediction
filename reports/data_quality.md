@@ -7,9 +7,9 @@
 
 ## Missing Values
 
-|     |   missing |   pct |
-|:----|----------:|------:|
-| bmi |       201 |  3.93 |
+|     |   missing |
+|:----|----------:|
+| bmi |       201 |
 
 ## Target Distribution
 
