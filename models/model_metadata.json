@@ -1,0 +1,29 @@
+{
+  "model_name": "HistGradientBoosting",
+  "best_params": {
+    "classifier__learning_rate": 0.05,
+    "classifier__max_depth": 4
+  },
+  "threshold": 0.65,
+  "target_column": "stroke",
+  "excluded_features": [
+    "id"
+  ],
+  "feature_columns": [
+    "age",
+    "avg_glucose_level",
+    "bmi",
+    "gender",
+    "ever_married",
+    "work_type",
+    "Residence_type",
+    "smoking_status",
+    "hypertension",
+    "heart_disease"
+  ],
+  "random_state": 42,
+  "test_size": 0.2,
+  "cv_folds": 5,
+  "positive_class": 1,
+  "disclaimer": "Academic prediction model only; not a clinically validated diagnostic tool."
+}
