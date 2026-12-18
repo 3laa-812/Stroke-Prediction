@@ -1,0 +1,25 @@
+id,age,avg_glucose_level,bmi,gender,ever_married,work_type,Residence_type,smoking_status,hypertension,heart_disease,y_true,y_prob
+11762,76.0,207.28,34.9,Female,Yes,Private,Urban,Unknown,0,0,1,0.43997745163306984
+59190,79.0,127.29,27.7,Female,Yes,Private,Rural,never smoked,0,1,1,0.4702404910805212
+31563,38.0,101.45,,Female,Yes,Private,Rural,formerly smoked,0,0,1,0.03200400620766421
+24905,65.0,205.77,46.0,Female,Yes,Private,Urban,formerly smoked,0,0,1,0.6453068221117871
+54385,45.0,64.14,29.4,Male,Yes,Private,Rural,never smoked,0,0,1,0.1945361931473151
+23410,72.0,97.92,26.9,Female,Yes,Private,Rural,smokes,0,0,1,0.47740693509099386
+39912,32.0,76.13,29.9,Female,Yes,Private,Rural,smokes,0,0,1,0.008083960176133203
+64373,59.0,200.62,35.8,Male,Yes,Private,Urban,formerly smoked,0,0,1,0.5245050998693465
+14499,47.0,86.94,41.1,Male,Yes,Private,Urban,formerly smoked,0,0,1,0.1172014843737081
+57419,59.0,96.16,44.1,Male,Yes,Private,Rural,Unknown,0,0,1,0.21817828345969342
+58978,70.0,239.07,26.1,Female,Yes,Private,Rural,never smoked,0,1,1,0.3159323138655083
+4219,71.0,102.87,27.2,Male,Yes,Private,Urban,formerly smoked,0,0,1,0.6371473136923422
+49130,74.0,98.55,25.6,Male,Yes,Private,Urban,Unknown,0,0,1,0.640012030091402
+12689,63.0,205.35,42.2,Female,Yes,Govt_job,Rural,formerly smoked,0,0,1,0.5459210111181217
+33943,39.0,83.24,26.3,Female,Yes,Private,Urban,never smoked,0,0,1,0.01373461988285008
+49669,14.0,57.93,30.9,Female,No,children,Rural,Unknown,0,0,1,0.016917441498754838
+45535,68.0,233.94,42.4,Male,Yes,Private,Rural,never smoked,0,0,1,0.644599446534871
+33879,42.0,83.41,25.4,Male,Yes,Private,Rural,Unknown,0,0,1,0.009855086203117652
+8154,57.0,78.92,27.7,Male,Yes,Govt_job,Urban,formerly smoked,1,0,1,0.39568568038343843
+16077,63.0,116.69,34.5,Male,Yes,Self-employed,Urban,formerly smoked,0,1,1,0.5775723298745514
+67895,82.0,215.94,27.9,Female,Yes,Govt_job,Urban,formerly smoked,1,1,1,0.5131498678534665
+34060,71.0,87.8,,Male,Yes,Self-employed,Rural,Unknown,1,0,1,0.6066130202818286
+47306,58.0,92.62,32.0,Male,No,Private,Rural,Unknown,0,0,1,0.5404551091301929
+31154,39.0,97.76,29.6,Female,Yes,Self-employed,Urban,smokes,0,0,1,0.17453517694710566
