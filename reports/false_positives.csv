@@ -1,0 +1,81 @@
+id,age,avg_glucose_level,bmi,gender,ever_married,work_type,Residence_type,smoking_status,hypertension,heart_disease,y_true,y_prob
+53399,74.0,65.28,28.2,Male,Yes,Private,Rural,never smoked,0,0,0,0.8145392373087315
+57333,58.0,69.12,28.3,Female,Yes,Govt_job,Rural,Unknown,0,0,0,0.6898552142290776
+48298,80.0,70.31,23.2,Female,Yes,Private,Rural,Unknown,0,0,0,0.8567181573165014
+69370,78.0,59.74,27.0,Male,Yes,Govt_job,Urban,formerly smoked,0,0,0,0.6814019432694511
+15135,78.0,221.06,25.5,Female,Yes,Private,Rural,formerly smoked,0,1,0,0.6870236930402212
+7828,59.0,182.9,34.4,Male,Yes,Self-employed,Urban,smokes,1,0,0,0.771416555473027
+40702,65.0,60.7,31.3,Female,No,Govt_job,Urban,never smoked,0,0,0,0.6812453769281094
+12668,68.0,195.43,28.9,Male,Yes,Self-employed,Urban,never smoked,0,0,0,0.7072412715433442
+38303,66.0,142.12,28.3,Female,Yes,Self-employed,Urban,never smoked,0,0,0,0.6888055275075766
+69091,80.0,100.8,29.4,Female,Yes,Private,Rural,never smoked,0,1,0,0.6907412008321441
+28527,71.0,86.96,32.6,Male,No,Private,Urban,never smoked,0,0,0,0.7044204316771808
+19271,82.0,101.56,31.5,Female,Yes,Self-employed,Urban,never smoked,1,1,0,0.7195620855822854
+10995,76.0,267.6,30.5,Male,Yes,Private,Rural,never smoked,1,0,0,0.8819521029439729
+28913,78.0,100.09,30.5,Male,Yes,Private,Rural,Unknown,0,0,0,0.6973574521260626
+67466,63.0,232.78,31.8,Male,Yes,Private,Urban,formerly smoked,1,0,0,0.7161504383011478
+49620,75.0,75.47,24.5,Male,Yes,Private,Rural,formerly smoked,0,0,0,0.7673528790994832
+58359,71.0,129.97,44.2,Female,Yes,Private,Urban,smokes,1,0,0,0.6767526080882261
+8778,79.0,97.81,26.6,Female,Yes,Self-employed,Rural,formerly smoked,0,0,0,0.6867953641360266
+72823,79.0,70.35,23.0,Female,Yes,Private,Urban,formerly smoked,0,0,0,0.7934522631268256
+22001,80.0,181.23,32.2,Male,Yes,Govt_job,Rural,formerly smoked,0,1,0,0.9076545105037529
+26191,78.0,67.96,26.8,Female,No,Private,Urban,Unknown,0,0,0,0.8083371141522319
+15120,81.0,210.23,30.7,Female,Yes,Self-employed,Rural,never smoked,1,0,0,0.6864369379100386
+40087,65.0,172.86,34.4,Male,Yes,Private,Rural,never smoked,0,0,0,0.670568768361471
+61895,65.0,220.47,48.7,Female,Yes,Private,Rural,never smoked,0,0,0,0.7318354014669908
+65794,81.0,164.77,34.5,Female,Yes,Private,Rural,never smoked,1,0,0,0.7015050645042921
+61384,81.0,117.77,27.1,Male,Yes,Private,Urban,never smoked,1,0,0,0.6717892319949883
+45563,72.0,142.63,32.9,Female,Yes,Self-employed,Urban,smokes,0,1,0,0.695385139414324
+69010,78.0,83.2,21.2,Male,Yes,Private,Rural,formerly smoked,0,0,0,0.7504232470390968
+10119,79.0,69.34,29.0,Male,Yes,Private,Rural,never smoked,0,0,0,0.7584466113498851
+50671,78.0,199.88,29.6,Male,Yes,Self-employed,Rural,formerly smoked,1,1,0,0.7460612333250367
+40850,74.0,111.94,21.7,Female,Yes,Govt_job,Urban,never smoked,0,0,0,0.6714902680759863
+69037,72.0,210.78,32.3,Female,Yes,Private,Rural,formerly smoked,0,0,0,0.8001420896712342
+28326,79.0,65.59,28.1,Female,Yes,Private,Urban,never smoked,0,0,0,0.7598600294543677
+41512,57.0,76.62,28.2,Male,Yes,Govt_job,Rural,never smoked,0,0,0,0.6845213542134209
+36750,64.0,228.42,42.3,Male,Yes,Private,Rural,formerly smoked,1,0,0,0.715666202125158
+47861,81.0,165.47,28.1,Male,Yes,Private,Urban,Unknown,0,0,0,0.7887673132558896
+65955,81.0,220.64,30.0,Male,No,Private,Rural,never smoked,1,1,0,0.9089083155379023
+5987,78.0,89.42,24.1,Female,Yes,Private,Urban,never smoked,0,0,0,0.7617606055404954
+17893,82.0,84.78,33.6,Female,Yes,Self-employed,Urban,formerly smoked,0,0,0,0.7250290546975676
+8541,75.0,94.77,27.2,Female,Yes,Govt_job,Rural,never smoked,0,0,0,0.7361386526815975
+28247,82.0,101.57,24.3,Male,No,Self-employed,Urban,smokes,0,0,0,0.7640782427082334
+45795,74.0,158.9,32.4,Female,Yes,Private,Urban,formerly smoked,0,0,0,0.7037226419567729
+25627,81.0,231.19,31.6,Male,Yes,Self-employed,Urban,formerly smoked,1,0,0,0.8748168971863616
+42563,57.0,231.72,45.7,Female,Yes,Private,Rural,formerly smoked,1,1,0,0.8670725418312036
+2313,75.0,83.88,,Female,Yes,Self-employed,Urban,smokes,0,1,0,0.7771871087227774
+48775,78.0,201.07,21.8,Female,Yes,Self-employed,Rural,Unknown,1,0,0,0.6793393578307456
+22159,54.0,97.06,28.5,Female,No,Private,Urban,formerly smoked,1,0,0,0.7194541248933699
+55140,69.0,75.95,28.6,Male,No,Private,Urban,never smoked,1,0,0,0.7510091417511522
+739,73.0,79.69,,Female,Yes,Self-employed,Rural,formerly smoked,0,0,0,0.7709615510436082
+35333,76.0,225.6,29.0,Male,Yes,Private,Rural,never smoked,1,0,0,0.8092906511082315
+60271,78.0,60.22,29.7,Male,Yes,Private,Urban,formerly smoked,0,0,0,0.8192540741826699
+7799,79.0,77.59,33.0,Female,No,Self-employed,Urban,never smoked,0,0,0,0.8024314795582076
+63732,70.0,251.6,27.1,Male,Yes,Self-employed,Urban,never smoked,1,0,0,0.6830545088481106
+57137,65.0,59.87,28.5,Male,Yes,Private,Urban,smokes,0,0,0,0.6618343424424002
+7411,82.0,214.42,33.9,Male,Yes,Private,Urban,formerly smoked,0,0,0,0.886783741058514
+36728,74.0,79.44,32.8,Male,Yes,Private,Urban,never smoked,0,0,0,0.6715696929859211
+66677,78.0,80.09,21.8,Male,Yes,Private,Rural,never smoked,0,0,0,0.723596261615013
+52593,78.0,145.03,26.8,Male,Yes,Private,Urban,formerly smoked,0,1,0,0.7375053954569863
+40704,80.0,59.49,25.6,Male,No,Private,Urban,Unknown,0,0,0,0.8858253121684647
+69643,81.0,59.93,28.9,Male,Yes,Private,Rural,formerly smoked,0,0,0,0.837494999528038
+6672,67.0,92.73,,Male,Yes,Private,Urban,never smoked,0,0,0,0.7629380215718147
+7524,69.0,207.6,,Female,Yes,Private,Urban,never smoked,0,1,0,0.8407709385542009
+20165,77.0,250.8,32.9,Female,Yes,Private,Urban,never smoked,0,0,0,0.8654815888099933
+19191,82.0,217.57,33.5,Male,Yes,Private,Urban,formerly smoked,0,0,0,0.886783741058514
+49014,76.0,204.05,23.5,Female,Yes,Govt_job,Urban,never smoked,0,0,0,0.7768304085309781
+49709,77.0,238.53,30.6,Female,Yes,Self-employed,Rural,never smoked,1,0,0,0.7379108060417273
+59157,73.0,88.34,27.5,Male,Yes,Private,Urban,never smoked,1,0,0,0.6704014784193714
+5387,82.0,96.98,21.5,Female,No,Private,Rural,never smoked,0,0,0,0.7756083229926893
+3609,78.0,80.44,29.0,Male,Yes,Private,Urban,never smoked,0,0,0,0.6692892682419145
+63457,78.0,110.78,22.9,Female,No,Self-employed,Urban,never smoked,0,1,0,0.8314584062898205
+41122,62.0,226.38,47.4,Female,Yes,Private,Rural,never smoked,0,0,0,0.7143849570236308
+40210,78.0,206.62,28.0,Male,Yes,Self-employed,Rural,formerly smoked,0,1,0,0.8021854408531017
+69284,81.0,174.54,26.4,Female,Yes,Self-employed,Urban,never smoked,1,0,0,0.788285742420176
+8951,77.0,71.7,32.8,Female,Yes,Self-employed,Urban,never smoked,1,0,0,0.8572251420068726
+31857,77.0,104.23,23.8,Female,Yes,Self-employed,Rural,smokes,0,0,0,0.724808368321006
+47153,80.0,73.89,26.7,Female,Yes,Private,Urban,formerly smoked,0,0,0,0.6989914921699582
+57080,81.0,59.11,20.7,Female,Yes,Self-employed,Urban,formerly smoked,1,1,0,0.7821833239345403
+63990,52.0,192.37,49.2,Male,Yes,Self-employed,Rural,never smoked,1,0,0,0.7180574002932998
+72160,72.0,60.98,34.9,Male,Yes,Private,Rural,formerly smoked,1,1,0,0.7116163917052254
+39120,82.0,82.21,26.0,Female,No,Self-employed,Urban,never smoked,0,0,0,0.8368933856767087
