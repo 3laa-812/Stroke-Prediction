@@ -1,9 +1,27 @@
 import json
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from app.input_validation import (
+    BINARY_OPTIONS,
+    EVER_MARRIED_OPTIONS,
+    FEATURE_LABELS,
+    GENDER_OPTIONS,
+    RESIDENCE_OPTIONS,
+    SMOKING_OPTIONS,
+    WORK_TYPE_OPTIONS,
+    out_of_observed_range,
+    validate_patient_input,
+)
+from src.predict import predict_stroke
 
 st.set_page_config(
     page_title="Stroke Prediction App",
@@ -227,7 +245,7 @@ with purpose_col2:
         unsafe_allow_html=True,
     )
 
-# 4. Key features & planned sections
+# 4. Key features (all implemented in the sections below)
 st.markdown('<div class="section-title">Key Features</div>', unsafe_allow_html=True)
 
 feat_row1_col1, feat_row1_col2 = st.columns(2)
@@ -238,10 +256,11 @@ with feat_row1_col1:
             <div class="info-card-title">Risk Estimation Interface</div>
             <p class="info-card-text">
                 Enter patient demographic and health details to receive an estimated
-                stroke probability based on the team's trained HistGradientBoosting
-                pipeline and selected decision threshold.
+                stroke probability and predicted class from the team's trained
+                HistGradientBoosting pipeline at the 0.65 decision threshold, with
+                input validation and support for unknown BMI.
             </p>
-            <span class="status-tag">Planned Module</span>
+            <span class="status-tag">Available · Stroke Risk Prediction</span>
         </div>
         """,
         unsafe_allow_html=True,
@@ -257,7 +276,7 @@ with feat_row1_col2:
                 imbalance (4.87% positive cases) and how age, glucose, BMI,
                 hypertension, and heart disease relate to stroke outcomes.
             </p>
-            <span class="status-tag">Planned Module</span>
+            <span class="status-tag">Available · Data Overview &amp; Dashboard</span>
         </div>
         """,
         unsafe_allow_html=True,
@@ -274,7 +293,7 @@ with feat_row2_col1:
                 curves, calibration checks, threshold analysis, and permutation
                 feature importance—going beyond simple accuracy.
             </p>
-            <span class="status-tag">Planned Module</span>
+            <span class="status-tag">Available · Model Performance</span>
         </div>
         """,
         unsafe_allow_html=True,
@@ -836,6 +855,114 @@ if df is not None:
             else:
                 st.warning("Column `smoking_status` was not found in the dataset.")
 
+        # Row 4: 7. BMI by Stroke | 8. Age by Stroke
+        dash_r4_c1, dash_r4_c2 = st.columns(2)
+
+        with dash_r4_c1:
+            if {"bmi", "stroke"}.issubset(df.columns):
+                bmi_missing = int(df["bmi"].isna().sum())
+                bmi_df = df[["bmi", "stroke"]].dropna()
+                bmi_no = bmi_df.loc[bmi_df["stroke"] == 0, "bmi"]
+                bmi_yes = bmi_df.loc[bmi_df["stroke"] == 1, "bmi"]
+                if not bmi_no.empty and not bmi_yes.empty:
+                    fig, ax = plt.subplots(figsize=(5.4, 3.9))
+                    bp = ax.boxplot(
+                        [bmi_no.values, bmi_yes.values],
+                        tick_labels=["No Stroke (0)", "Stroke (1)"],
+                        patch_artist=True,
+                        widths=0.48,
+                        medianprops={"color": "#ffffff", "linewidth": 2},
+                        flierprops={"marker": "o", "markersize": 3, "alpha": 0.35},
+                    )
+                    for patch, color in zip(bp["boxes"], [COLOR_NO_STROKE, COLOR_STROKE]):
+                        patch.set_facecolor(color)
+                        patch.set_edgecolor(COLOR_TEXT)
+                        patch.set_alpha(0.88)
+
+                    ax.set_title(
+                        "7. BMI by Stroke Status",
+                        fontsize=11,
+                        fontweight="bold",
+                        color=COLOR_PRIMARY,
+                        pad=10,
+                    )
+                    ax.set_ylabel("Body Mass Index (kg/m²)", fontsize=9.5, color=COLOR_TEXT)
+                    ax.legend(
+                        bp["boxes"],
+                        ["No Stroke (0)", "Stroke (1)"],
+                        frameon=False,
+                        fontsize=8.5,
+                        loc="upper left",
+                    )
+                    style_axes(ax)
+                    fig.tight_layout()
+                    st.pyplot(fig, width="stretch")
+                    plt.close(fig)
+
+                    st.caption(
+                        f"Median BMI is **{bmi_yes.median():.1f}** in the Stroke group and "
+                        f"**{bmi_no.median():.1f}** in the No Stroke group, a much smaller gap than "
+                        f"for age or glucose. **{bmi_missing:,}** records with missing BMI are "
+                        "excluded from this chart (the model pipeline imputes them instead)."
+                    )
+                else:
+                    st.info("Insufficient data to compare BMI across stroke groups.")
+            else:
+                st.warning("Columns `bmi` and/or `stroke` were not found.")
+
+        with dash_r4_c2:
+            if {"age", "stroke"}.issubset(df.columns):
+                age_df = df[["age", "stroke"]].dropna()
+                age_no = age_df.loc[age_df["stroke"] == 0, "age"]
+                age_yes = age_df.loc[age_df["stroke"] == 1, "age"]
+                if not age_no.empty and not age_yes.empty:
+                    fig, ax = plt.subplots(figsize=(5.4, 3.9))
+                    age_bins = list(range(0, 90, 5))
+                    ax.hist(
+                        age_no,
+                        bins=age_bins,
+                        density=True,
+                        color=COLOR_NO_STROKE,
+                        alpha=0.6,
+                        edgecolor="#ffffff",
+                        linewidth=0.6,
+                        label=f"No Stroke (0), n={len(age_no):,}",
+                    )
+                    ax.hist(
+                        age_yes,
+                        bins=age_bins,
+                        density=True,
+                        color=COLOR_STROKE,
+                        alpha=0.6,
+                        edgecolor="#ffffff",
+                        linewidth=0.6,
+                        label=f"Stroke (1), n={len(age_yes):,}",
+                    )
+                    ax.set_title(
+                        "8. Age Distribution by Stroke Status",
+                        fontsize=11,
+                        fontweight="bold",
+                        color=COLOR_PRIMARY,
+                        pad=10,
+                    )
+                    ax.set_xlabel("Age (years)", fontsize=9.5, color=COLOR_TEXT)
+                    ax.set_ylabel("Density (share per year)", fontsize=9.5, color=COLOR_TEXT)
+                    ax.legend(frameon=False, fontsize=8.5, loc="upper left")
+                    style_axes(ax)
+                    fig.tight_layout()
+                    st.pyplot(fig, width="stretch")
+                    plt.close(fig)
+
+                    st.caption(
+                        f"Stroke cases are concentrated at older ages (mean **{age_yes.mean():.1f}** "
+                        f"vs **{age_no.mean():.1f}** years). Each group is normalized to its own "
+                        "size so the small Stroke group stays visible. Association, not causation."
+                    )
+                else:
+                    st.info("Insufficient data to compare age across stroke groups.")
+            else:
+                st.warning("Columns `age` and/or `stroke` were not found.")
+
         st.caption("Stroke Prediction Team Project — Data Analysis Dashboard (Member 5)")
 
 # ---------------------------------------------------------------------------
@@ -851,9 +978,6 @@ st.write(
 )
 
 # Valid categorical and binary options matching the dataset and saved pipeline
-GENDER_OPTIONS = ["Female", "Male", "Other"]
-EVER_MARRIED_OPTIONS = ["No", "Yes"]
-WORK_TYPE_OPTIONS = ["Govt_job", "Never_worked", "Private", "Self-employed", "children"]
 WORK_TYPE_LABELS = {
     "Govt_job": "Government Job (Govt_job)",
     "Never_worked": "Never Worked (Never_worked)",
@@ -861,27 +985,12 @@ WORK_TYPE_LABELS = {
     "Self-employed": "Self-employed",
     "children": "Children / Student (children)",
 }
-RESIDENCE_OPTIONS = ["Rural", "Urban"]
-SMOKING_OPTIONS = ["Unknown", "formerly smoked", "never smoked", "smokes"]
 SMOKING_LABELS = {
     "Unknown": "Unknown",
     "formerly smoked": "Formerly smoked",
     "never smoked": "Never smoked",
     "smokes": "Currently smokes",
 }
-BINARY_OPTIONS = [0, 1]
-EXPECTED_MODEL_FEATURES = [
-    "age",
-    "avg_glucose_level",
-    "bmi",
-    "gender",
-    "ever_married",
-    "work_type",
-    "Residence_type",
-    "smoking_status",
-    "hypertension",
-    "heart_disease",
-]
 
 with st.form("stroke_prediction_form", border=True):
     st.subheader("1. Demographic Details")
@@ -1008,55 +1117,186 @@ if submitted:
         "heart_disease": int(heart_disease),
     }
 
-    # Validate inputs before prediction
-    validation_errors = []
-
-    missing_keys = [feat for feat in EXPECTED_MODEL_FEATURES if feat not in patient_input]
-    if missing_keys:
-        validation_errors.append(f"Missing required features: {', '.join(missing_keys)}")
-
-    if not (0.0 < patient_input["age"] <= 120.0):
-        validation_errors.append("Age must be greater than 0 and at most 120 years.")
-
-    if not (30.0 <= patient_input["avg_glucose_level"] <= 400.0):
-        validation_errors.append("Average glucose level must be between 30.0 and 400.0 mg/dL.")
-
-    if patient_input["bmi"] is not None and not (10.0 <= patient_input["bmi"] <= 100.0):
-        validation_errors.append("BMI must be between 10.0 and 100.0 kg/m², or left blank.")
-
-    if patient_input["gender"] not in GENDER_OPTIONS:
-        validation_errors.append("Invalid value selected for gender.")
-
-    if patient_input["ever_married"] not in EVER_MARRIED_OPTIONS:
-        validation_errors.append("Invalid value selected for ever_married.")
-
-    if patient_input["work_type"] not in WORK_TYPE_OPTIONS:
-        validation_errors.append("Invalid value selected for work_type.")
-
-    if patient_input["Residence_type"] not in RESIDENCE_OPTIONS:
-        validation_errors.append("Invalid value selected for Residence_type.")
-
-    if patient_input["smoking_status"] not in SMOKING_OPTIONS:
-        validation_errors.append("Invalid value selected for smoking_status.")
-
-    if patient_input["hypertension"] not in BINARY_OPTIONS:
-        validation_errors.append("Hypertension must be 0 (No) or 1 (Yes).")
-
-    if patient_input["heart_disease"] not in BINARY_OPTIONS:
-        validation_errors.append("Heart disease must be 0 (No) or 1 (Yes).")
+    validation_errors = validate_patient_input(patient_input)
 
     if validation_errors:
-        for err in validation_errors:
-            st.error(err)
-    else:
-        st.success("All 10 patient input features are valid and formatted for the model.")
-        st.info(
-            "Model prediction output is not enabled yet—full integration with the saved "
-            "`HistGradientBoosting` pipeline (`src.predict.predict_stroke`) will be added "
-            "in Task 8. No fake or placeholder prediction is displayed."
+        st.error(
+            "**The prediction was not run because some inputs are invalid.** "
+            "Please correct the following and submit again:\n\n"
+            + "\n".join(f"- {err}" for err in validation_errors)
         )
-        with st.expander("View validated raw input payload (10 features)"):
-            st.json(patient_input)
+    else:
+        for note in out_of_observed_range(patient_input):
+            st.info(note)
+
+        try:
+            prediction = predict_stroke(patient_input)
+        except FileNotFoundError as exc:
+            st.error(
+                f"Model artifacts could not be found: {exc}. "
+                "Please ensure `models/best_model.joblib` and `models/model_metadata.json` exist."
+            )
+        except ValueError as exc:
+            st.error(f"Input validation failed during prediction: {exc}")
+        except Exception as exc:
+            st.error(f"An unexpected error occurred while generating the prediction: {exc}")
+        else:
+            stroke_prob = float(prediction["stroke_probability"])
+            predicted_class = int(prediction["predicted_class"])
+            decision_threshold = float(prediction["threshold"])
+            is_positive = predicted_class == 1
+            margin_pts = (stroke_prob - decision_threshold) * 100
+
+            accent = "#d46a4c" if is_positive else "#1e8198"
+            result_title = (
+                "Stroke Predicted (Class 1)" if is_positive else "No Stroke Predicted (Class 0)"
+            )
+            result_text = (
+                f"The model's stroke probability of <strong>{stroke_prob:.1%}</strong> is "
+                f"<strong>at or above</strong> the decision threshold of "
+                f"<strong>{decision_threshold:.2f}</strong> ({margin_pts:+.1f} percentage points), "
+                "so this record is classified as <strong>stroke</strong>."
+                if is_positive
+                else f"The model's stroke probability of <strong>{stroke_prob:.1%}</strong> is "
+                f"<strong>below</strong> the decision threshold of "
+                f"<strong>{decision_threshold:.2f}</strong> ({margin_pts:+.1f} percentage points), "
+                "so this record is classified as <strong>no stroke</strong>."
+            )
+
+            st.markdown(
+                """
+                <style>
+                    .result-card {
+                        background-color: #ffffff;
+                        border: 1px solid #d8e8ed;
+                        border-radius: 12px;
+                        padding: 1.15rem 1.25rem;
+                        margin: 0.4rem 0 1rem 0;
+                        box-shadow: 0 2px 8px rgba(15, 92, 110, 0.06);
+                    }
+                    .result-title {
+                        font-size: 1.15rem;
+                        font-weight: 700;
+                        margin: 0 0 0.4rem 0;
+                    }
+                    .result-text {
+                        color: #455a69;
+                        font-size: 0.93rem;
+                        line-height: 1.55;
+                        margin: 0 0 0.9rem 0;
+                    }
+                    .prob-track {
+                        position: relative;
+                        height: 14px;
+                        background-color: #e6f0f3;
+                        border-radius: 999px;
+                        overflow: visible;
+                    }
+                    .prob-fill {
+                        height: 100%;
+                        border-radius: 999px;
+                    }
+                    .prob-marker {
+                        position: absolute;
+                        top: -5px;
+                        width: 2px;
+                        height: 24px;
+                        background-color: #1f3440;
+                    }
+                    .prob-scale {
+                        display: flex;
+                        justify-content: space-between;
+                        color: #6b7f8c;
+                        font-size: 0.75rem;
+                        margin-top: 0.45rem;
+                    }
+                    .result-note {
+                        color: #8a6516;
+                        font-size: 0.8rem;
+                        line-height: 1.45;
+                        margin: 0.85rem 0 0 0;
+                        padding-top: 0.6rem;
+                        border-top: 1px dashed #e3d3a8;
+                    }
+                </style>
+                """,
+                unsafe_allow_html=True,
+            )
+
+            st.subheader("Prediction Result")
+            st.markdown(
+                f"""
+                <div class="result-card" style="border-left: 5px solid {accent};">
+                    <div class="result-title" style="color: {accent};">{result_title}</div>
+                    <p class="result-text">{result_text}</p>
+                    <div class="prob-track">
+                        <div class="prob-fill"
+                             style="width: {stroke_prob * 100:.1f}%; background-color: {accent};"></div>
+                        <div class="prob-marker" style="left: {decision_threshold * 100:.1f}%;"
+                             title="Decision threshold"></div>
+                    </div>
+                    <div class="prob-scale">
+                        <span>0%</span>
+                        <span>Threshold {decision_threshold:.0%} (black marker)</span>
+                        <span>100%</span>
+                    </div>
+                    <p class="result-note">
+                        Academic model output only — not a medical diagnosis and not clinically
+                        validated. Anyone with health concerns or stroke symptoms should contact
+                        a qualified healthcare professional or emergency services immediately.
+                    </p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+            res_col1, res_col2, res_col3 = st.columns(3)
+            with res_col1:
+                st.metric(
+                    label="Stroke Probability",
+                    value=f"{stroke_prob:.1%}",
+                    help=f"Exact predicted probability: {stroke_prob:.4f}",
+                )
+            with res_col2:
+                st.metric(
+                    label="Predicted Class",
+                    value=f"{predicted_class} ({'Stroke' if is_positive else 'No Stroke'})",
+                )
+            with res_col3:
+                st.metric(
+                    label="Decision Threshold",
+                    value=f"{decision_threshold:.2f}",
+                    help="Frozen threshold from models/model_metadata.json.",
+                )
+
+            st.markdown(
+                "**How to read this result**\n\n"
+                "- **Stroke probability** is the score produced by the saved "
+                "`HistGradientBoosting` pipeline for this record. It is a model output, "
+                "not a clinically calibrated personal risk.\n"
+                f"- **Decision threshold ({decision_threshold:.2f})** was selected by the team "
+                "from training out-of-fold predictions. Scores at or above it are labelled "
+                "class 1 (stroke); scores below it are labelled class 0 (no stroke).\n"
+                "- The model was trained on 5,110 records with only ~4.9% stroke cases, so "
+                "results can be unreliable for unusual input combinations."
+            )
+
+            summary_rows = []
+            for feat, value in patient_input.items():
+                if feat == "bmi" and value is None:
+                    display_value = "Unknown (imputed by the saved pipeline)"
+                elif feat in ("hypertension", "heart_disease"):
+                    display_value = f"{'Yes' if value == 1 else 'No'} ({value})"
+                elif isinstance(value, float):
+                    display_value = f"{value:g}"
+                else:
+                    display_value = str(value)
+                summary_rows.append(
+                    {"Feature": FEATURE_LABELS[feat], "Column": feat, "Value": display_value}
+                )
+
+            with st.expander("Submitted patient inputs (10 features)"):
+                st.dataframe(pd.DataFrame(summary_rows), width="stretch", hide_index=True)
 
 st.markdown(
     """
